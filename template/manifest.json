@@ -1,0 +1,49 @@
+{
+  "id":              "driver_my_connector",
+  "name":            "My Connector",
+  "type":            "script",
+  "version":         "1.0.0",
+  "author":          "Your Name or Company",
+  "description":     "Short description of what this driver fetches (max 120 chars).",
+  "entry":           "driver.py",
+  "kno_sdk_version": "1.9",
+  "params": [
+    {
+      "key":         "source_path",
+      "label":       "Source path or URL",
+      "type":        "text",
+      "placeholder": "e.g. /data/documents or https://intranet.example.com",
+      "hint":        "Where the driver should fetch data from."
+    },
+    {
+      "key":     "secret_token",
+      "label":   "Secret / Token",
+      "type":    "password",
+      "hint":    "Stored encrypted — never displayed after saving."
+    },
+    {
+      "key":     "max_items",
+      "label":   "Max items to fetch",
+      "type":    "number",
+      "default": "100",
+      "hint":    "Set to 0 for unlimited."
+    },
+    {
+      "key":     "custom_query",
+      "label":   "Custom query or filter",
+      "type":    "textarea",
+      "default": "",
+      "hint":    "Optional — leave blank to fetch all items."
+    },
+    {
+      "key":  "mode",
+      "label": "Fetch mode",
+      "type": "select",
+      "default": "full",
+      "options": [
+        { "value": "full",        "label": "Full — fetch all items" },
+        { "value": "incremental", "label": "Incremental — only new items" }
+      ]
+    }
+  ]
+}

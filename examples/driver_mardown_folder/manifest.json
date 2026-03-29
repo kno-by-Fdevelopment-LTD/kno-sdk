@@ -1,0 +1,46 @@
+{
+  "id":              "driver_markdown_folder",
+  "name":            "Markdown Folder",
+  "type":            "script",
+  "version":         "1.0.0",
+  "author":          "Fdevelopment LTD",
+  "description":     "Indexes all .md files from a local folder into a Kno collection.",
+  "entry":           "driver.py",
+  "kno_sdk_version": "1.9",
+  "params": [
+    {
+      "key":         "folder_path",
+      "label":       "Folder path",
+      "type":        "text",
+      "placeholder": "/data/docs  or  C:\\docs",
+      "hint":        "Absolute path to the folder containing your .md files."
+    },
+    {
+      "key":     "recursive",
+      "label":   "Include subfolders",
+      "type":    "select",
+      "default": "yes",
+      "options": [
+        { "value": "yes", "label": "Yes — scan all subfolders recursively" },
+        { "value": "no",  "label": "No — top-level folder only" }
+      ]
+    },
+    {
+      "key":     "strip_frontmatter",
+      "label":   "Strip YAML frontmatter",
+      "type":    "select",
+      "default": "yes",
+      "options": [
+        { "value": "yes", "label": "Yes — remove --- frontmatter blocks before indexing" },
+        { "value": "no",  "label": "No — include frontmatter in content" }
+      ]
+    },
+    {
+      "key":     "min_length",
+      "label":   "Minimum content length (chars)",
+      "type":    "number",
+      "default": "50",
+      "hint":    "Files with fewer characters after stripping are skipped."
+    }
+  ]
+}
